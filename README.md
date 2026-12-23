@@ -6,9 +6,8 @@
 <!-- SOCIAL MEDIA BADGES -->
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/irjudson)
 [![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/irjudson)
-[![Website](https://img.shields.io/badge/Website-FF5722?style=for-the-badge&logo=todoist&logoColor=white)](https://www.irjudson.org/)
+[![Website](https://img.shields.io/badge/Website-FF5722?style=for-the-badge&logo=todoist&logoColor=white)](https://irjudson.org/)
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?style=for-the-badge&logo=bluesky&logoColor=white)](https://bsky.app/profile/irjudson.bsky.social)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/irjudson)
 
 ---
 
@@ -18,93 +17,44 @@
 
 ---
 
-## About Me
+## About
 
-Founder of **Buffalo Jump Forge**, an AI + hardware practice based in Three Forks, Montana. After 12 years at Microsoft (most recently Director of Strategy & Planning for Microsoft Learn and Azure Portal) and then a Distinguished Solution Architect at Harper, I've turned my attention to the intersection of two things I love most: applied AI systems and custom electronics — agents, firmware, PCBs, and the glue that ties them together.
-
-**Expertise:**
-- **AI Systems & Agents** — Multi-model orchestration, LLM tool use, retrieval, local-first AI (Claude, Gemini, Ollama)
-- **Embedded Systems & Firmware** — ESP32, C/C++, RTOS, sensor integration
-- **PCB Design & Hardware Bring-Up** — KiCAD, small-batch manufacturing, design-for-test
-- **Distributed & Cloud-Native Software** — Python, Node.js, Go
-- **Solution Architecture & Technical Strategy**
-
-**Current Focus:** Memento (my local-first AI supervisor) plus three hardware + software systems through Buffalo Jump Forge — ranch infrastructure, astronomy, and LED — each built end-to-end from PCB through firmware to the software and AI glue around it.
-
-**Location:** Three Forks, Montana
+Founder of **Buffalo Jump Forge**, an AI + hardware practice in Three Forks, Montana. Before that: 12 years at Microsoft, then Distinguished Solution Architect at Harper. Now I build applied AI systems and custom electronics end to end — agents, firmware, PCBs, and the glue between them.
 
 ---
 
-## Flagship Project: Memento
+## Memento
 
-> **Memory-Indexed Reflective Reasoning and Orchestration Runtime**
->
-> A local-first AI supervisor running as a persistent daemon on my own hardware. It carries my principles, projects, and history into every conversation — and decides what is allowed to leave the machine.
+> **Memory-Indexed Reflective Reasoning and Orchestration Runtime** — a local-first AI supervisor that runs as a daemon on my own hardware and decides what is allowed to leave the machine.
 
-**Where it is now:**
-- **Own inference stack** — a local AI gateway (vLLM + LiteLLM + Postgres) serves Qwen3-8B on my GPU; cloud models (Claude, Gemini) are called only when policy allows
-- **Hermes as the front door** — chat and Telegram run through the Hermes agent harness, with Memento plugged in as its memory provider and MCP tool server
-- **Privacy + export control** — personal data never leaves the box; an export-control class fails closed on every third-party path (Telegram, SMS, Claude, Gemini)
+- **Local inference first** — a LiteLLM + Postgres gateway serves a Qwen model from Ollama on my GPU; Claude and Gemini are called only when the privacy policy allows
+- **Hermes as the front door** — chat and Telegram run through the Hermes agent, with Memento as its memory provider and read-only MCP tool server
+- **Data classes that fail closed** — personal data stays local; an export-controlled class is blocked from every third-party path
 - **Reviewed memory** — nightly reflection *proposes* memories; nothing reaches a prompt until I approve it
-- **Risk-tiered actions** — plans are tagged read/modify/irreversible, and anything destructive waits for a human
-- **Honest evals** — a nightly blind-judged A/B harness scores the local model against cloud reference answers, so "local-first" is measured, not assumed
-- **Egress safety tests** — the agent's network reach is tested and locked down before any upgrade ships
+- **Risk-tagged actions** — every step is read, create, modify/delete or irreversible; irreversible always asks
+- **Measured, not assumed** — a nightly blind-judged A/B harness scores local models against a Claude reference; egress tests check what the agent sends off the box
+- **Segundo** — the Flutter app in front of it, on macOS, Linux and iPhone
 
-Built on Python, FastAPI, vLLM, LiteLLM, Postgres, ChromaDB, Hermes, and Claude Code. *Private while under active development.*
-
----
-
-## Current Work
-
-**What I'm building at Buffalo Jump Forge:**
-- **Memento** — Local-first AI supervisor on my own inference stack (see above)
-- **Ranch Infrastructure** — Custom PCB-based sensing and control for Buffalo Jump Ranch (telemetry, automation, off-grid comms)
-- **Astronomy Systems** — Hardware hacks and software tooling around the ZWO Seestar S50 and a broader astrophotography workflow
-- **LED Systems** — Driver boards, matrix controllers, and firmware for programmable LED projects
-
-**Ask me about:** Agentic AI systems, multi-model routing, embedded firmware, PCB design for small-batch hardware, ESP32 projects, or bridging edge devices to LLM-powered services.
+Python, FastAPI, LiteLLM, Postgres, Ollama, ChromaDB, Hermes, MCP, Flutter. *Private while under active development.*
 
 ---
 
-## Technical Skills
+## Building Now
 
-### AI & Agents
-![Claude](https://img.shields.io/badge/Anthropic_Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
-![Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6B6B?style=for-the-badge&logo=databricks&logoColor=white)
-![MCP](https://img.shields.io/badge/MCP-5A67D8?style=for-the-badge&logo=anthropic&logoColor=white)
+- **[terraprint](https://github.com/irjudson/terraprint)** — geographic terrain to 3D-printable STL tiles, runs entirely in Docker
+- **[harper-schema-migrations](https://github.com/irjudson/harper-schema-migrations)** — Harper plugin: upgrade and downgrade a schema without losing data
+- **[harper-bun-reuseport](https://github.com/irjudson/harper-bun-reuseport)** — every Harper worker serving HTTP under Bun: patch, probes, benchmark, raw results
+- **Astronomy** — hardware hacks and software around the ZWO Seestar S50
+- **Ranch and LED hardware** — custom PCBs, firmware, sensing and control for Buffalo Jump Ranch
+- **[Writing](https://irjudson.org/)** — technical reports on all of the above
 
-### Hardware & Embedded
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
-![KiCAD](https://img.shields.io/badge/KiCAD-314CB0?style=for-the-badge&logo=kicad&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)
-![PlatformIO](https://img.shields.io/badge/PlatformIO-F5822A?style=for-the-badge&logo=platformio&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-C51A4A?style=for-the-badge&logo=raspberry-pi&logoColor=white)
+---
 
-### Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![Ruby](https://img.shields.io/badge/Ruby-CC342D?style=for-the-badge&logo=ruby&logoColor=white)
+## Tools
 
-### Frameworks & Tools
-![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Vue.js](https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge&logo=express&logoColor=white)
-
-### Cloud & DevOps
-![Azure](https://img.shields.io/badge/Microsoft_Azure-0089D6?style=for-the-badge&logo=microsoft-azure&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
+**AI:** Claude · Gemini · local models · MCP<br>
+**Hardware:** KiCAD · ESP32 · C/C++ · PlatformIO<br>
+**Software:** Python · FastAPI · TypeScript · Node.js · Go · Docker
 
 ---
 
@@ -155,7 +105,7 @@ Built on Python, FastAPI, vLLM, LiteLLM, Postgres, ChromaDB, Hermes, and Claude 
 
 ---
 
-## Professional Experience
+## Experience
 
 <div align="center">
 
@@ -163,45 +113,12 @@ Built on Python, FastAPI, vLLM, LiteLLM, Postgres, ChromaDB, Hermes, and Claude 
 
 </div>
 
-### Founder @ Buffalo Jump Forge
-**2026 - Present**
+- **Founder, Buffalo Jump Forge** · 2026 – present
+- **Distinguished Solution Architect, Harper** · 2025 – 2026
+- **Director, Strategy & Planning, Microsoft** · 2024 – 2025 · Microsoft Learn and Azure Portal
+- **Earlier Microsoft roles** · 2013 – 2024
 
-Founded Buffalo Jump Forge to build AI systems and custom hardware. Shipping Memento (local-first AI supervisor on its own inference stack) alongside a portfolio of PCB + firmware projects spanning ranch infrastructure, astronomy, and LED systems.
-
-**Technologies:** Python, Claude / Ollama / Gemini, ChromaDB, MCP, ESP32, C/C++, KiCAD
-
----
-
-### Distinguished Solution Architect @ Harper
-**2025 - 2026**
-
-Architected scalable, cloud-native solutions with focus on developer productivity and system reliability.
-
-**Technologies:** Python, Node.js, FastAPI, Fastify
-
----
-
-### Director, Strategy & Planning @ Microsoft
-**2024 - 2025 · Azure Experiences & Ecosystems Division**
-
-Led strategic planning and execution for Microsoft Learn and Azure Portal. Drove platform strategy, developer experience improvements, and ecosystem growth initiatives.
-
-**Prior Microsoft Roles:** 2013 - 2024 (12 years total at Microsoft)
-
-**Focus Areas:** Strategic Planning, Developer Platforms, Cloud Architecture, Ecosystem Development
-
----
-
-## Key Accomplishments
-
-- **Founder of Buffalo Jump Forge** — building Memento, a local-first multi-model AI supervisor with agentic tool use, semantic memory, and privacy-aware routing
-- **12 years at Microsoft** (2013-2025), culminating in Director of Strategy & Planning for Microsoft Learn and Azure Portal
-- **Led strategic initiatives** for developer platforms and ecosystem growth in Azure Experiences & Ecosystems Division
-- **Distinguished Solution Architect** at Harper, focusing on scalable cloud-native architectures
-- **Hardware + firmware portfolio** spanning ESP32-based sensor/controller boards, LED drivers, and astronomy instrumentation
-- **Active contributor** to open source and technical communities
-
-[View full professional history on LinkedIn](https://linkedin.com/in/irjudson)
+[Full history on LinkedIn](https://linkedin.com/in/irjudson)
 
 ---
 
